@@ -1,0 +1,19 @@
+{
+  "input_zip": "网络烂梗Skill-v0.3-四档文案优化.zip",
+  "input_zip_sha256": "334db6d5e866120fb47a6272887b4d3a45ae7bdf844d2df88c528ad268d5043c",
+  "files": {
+    "SKILL.md": "69aaac279900f8d3771542b3213b58a070eeb56a48a0d291573b870d4c6e6337",
+    "references/approved.md": "d637ae1b1d47f45f2e9c895621c4502e01f5ab8038388ed336af2c54191e3c52",
+    "references/base.md": "6e163af94eaa32132dec86159a1abe6dc9bc0a83f78dea17d16975021800595d",
+    "references/examples.md": "72aa0e636782b0c28bfb06a92aa454ad22138c404fa3855ddf30c678675fb70d",
+    "references/pending.md": "2196a5cf1d666f1226607cce6f7bc2fd6520c877c5d043dc62ee179dae28be55"
+  },
+  "row_counts": {
+    "approved": 120,
+    "base": 54,
+    "pending": 51
+  },
+  "archive_paths": {
+    "SKILL.md": "SKILL.original.txt"
+  }
+}

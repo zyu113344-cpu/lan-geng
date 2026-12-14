@@ -1,0 +1,325 @@
+{
+  "repository": "https://github.com/re-skylar/chinese-meme-dict",
+  "data_url": "https://raw.githubusercontent.com/re-skylar/chinese-meme-dict/main/data/memes.json",
+  "license": "CC-BY-4.0",
+  "attribution": {
+    "authors": [
+      {
+        "name": "sky",
+        "role": "出品/出力"
+      },
+      {
+        "name": "楠",
+        "role": "Token赞助"
+      }
+    ],
+    "source": "https://github.com/re-skylar/chinese-meme-dict",
+    "required_notice": "chinese-meme-dict — 作者：sky（出力）、楠（出token）— CC BY 4.0"
+  },
+  "retrieved_on": "2026-12-11",
+  "commit": null,
+  "commit_note": "GitHub API 限流，未取得提交号；记录实际下载文件 SHA-256，不伪造不可变版本号。",
+  "data_sha256": "fd02ab240aa493dabbbecf4dcfe6125866c0909f11d74fbfb8dda1c11940befb",
+  "selected_terms": [
+    {
+      "term": "划重点",
+      "upstream_entry_index": 2309
+    },
+    {
+      "term": "有一说一",
+      "upstream_entry_index": 6183
+    },
+    {
+      "term": "真香",
+      "upstream_entry_index": 7881
+    },
+    {
+      "term": "上头",
+      "upstream_entry_index": 993
+    },
+    {
+      "term": "破防",
+      "upstream_entry_index": 7959
+    },
+    {
+      "term": "离谱",
+      "upstream_entry_index": 8114
+    },
+    {
+      "term": "拿捏",
+      "upstream_entry_index": 5451
+    },
+    {
+      "term": "硬核",
+      "upstream_entry_index": 7970
+    },
+    {
+      "term": "干货",
+      "upstream_entry_index": 4410
+    },
+    {
+      "term": "翻车",
+      "upstream_entry_index": 8637
+    },
+    {
+      "term": "打脸",
+      "upstream_entry_index": 5182
+    },
+    {
+      "term": "小白",
+      "upstream_entry_index": 4185
+    },
+    {
+      "term": "拉满",
+      "upstream_entry_index": 5376
+    },
+    {
+      "term": "封神",
+      "upstream_entry_index": 4114
+    },
+    {
+      "term": "天花板",
+      "upstream_entry_index": 3645
+    },
+    {
+      "term": "氛围感",
+      "upstream_entry_index": 6610
+    },
+    {
+      "term": "仪式感",
+      "upstream_entry_index": 1590
+    },
+    {
+      "term": "松弛感",
+      "upstream_entry_index": 6348
+    },
+    {
+      "term": "既视感",
+      "upstream_entry_index": 5951
+    },
+    {
+      "term": "沉浸式",
+      "upstream_entry_index": 6705
+    },
+    {
+      "term": "接地气",
+      "upstream_entry_index": 5547
+    },
+    {
+      "term": "整活",
+      "upstream_entry_index": 5821
+    },
+    {
+      "term": "一整个",
+      "upstream_entry_index": 801
+    },
+    {
+      "term": "狠狠",
+      "upstream_entry_index": 7313
+    },
+    {
+      "term": "绝了",
+      "upstream_entry_index": 8517
+    },
+    {
+      "term": "蹲一个",
+      "upstream_entry_index": 9688
+    },
+    {
+      "term": "打卡",
+      "upstream_entry_index": 5147
+    },
+    {
+      "term": "种草",
+      "upstream_entry_index": 8155
+    },
+    {
+      "term": "拔草",
+      "upstream_entry_index": 5406
+    },
+    {
+      "term": "下次一定",
+      "upstream_entry_index": 1036
+    },
+    {
+      "term": "摆烂",
+      "upstream_entry_index": 5625
+    },
+    {
+      "term": "间歇性踌躇满志",
+      "upstream_entry_index": 10175
+    },
+    {
+      "term": "能跑就行",
+      "upstream_entry_index": 8802
+    },
+    {
+      "term": "手滑",
+      "upstream_entry_index": 5127
+    },
+    {
+      "term": "凡尔赛",
+      "upstream_entry_index": 2257
+    },
+    {
+      "term": "立flag",
+      "upstream_entry_index": 8245
+    },
+    {
+      "term": "乌鸦嘴",
+      "upstream_entry_index": 1263
+    },
+    {
+      "term": "反向优化",
+      "upstream_entry_index": 2780
+    },
+    {
+      "term": "反向带货",
+      "upstream_entry_index": 2784
+    },
+    {
+      "term": "降维打击",
+      "upstream_entry_index": 10259
+    },
+    {
+      "term": "打不过就加入",
+      "upstream_entry_index": 5144
+    },
+    {
+      "term": "谢邀",
+      "upstream_entry_index": 9421
+    },
+    {
+      "term": "听君一席话",
+      "upstream_entry_index": 2983
+    },
+    {
+      "term": "这很难评",
+      "upstream_entry_index": 9846
+    },
+    {
+      "term": "我信你个鬼",
+      "upstream_entry_index": 4931
+    },
+    {
+      "term": "好好好",
+      "upstream_entry_index": 3768
+    },
+    {
+      "term": "绷不住了",
+      "upstream_entry_index": 8534
+    },
+    {
+      "term": "被迫营业",
+      "upstream_entry_index": 9231
+    },
+    {
+      "term": "电子宠物",
+      "upstream_entry_index": 7624
+    },
+    {
+      "term": "电子木鱼",
+      "upstream_entry_index": 7628
+    },
+    {
+      "term": "NPC",
+      "upstream_entry_index": 486
+    },
+    {
+      "term": "工具人",
+      "upstream_entry_index": 4316
+    },
+    {
+      "term": "天选之子",
+      "upstream_entry_index": 3648
+    },
+    {
+      "term": "掉帧",
+      "upstream_entry_index": 5523
+    },
+    {
+      "term": "掉线",
+      "upstream_entry_index": 5528
+    },
+    {
+      "term": "在线等挺急的",
+      "upstream_entry_index": 3349
+    },
+    {
+      "term": "躺枪",
+      "upstream_entry_index": 9718
+    },
+    {
+      "term": "摸鱼",
+      "upstream_entry_index": 5658
+    },
+    {
+      "term": "为爱发电",
+      "upstream_entry_index": 1235
+    },
+    {
+      "term": "收藏吃灰",
+      "upstream_entry_index": 5728
+    },
+    {
+      "term": "套娃",
+      "upstream_entry_index": 3721
+    },
+    {
+      "term": "复读机",
+      "upstream_entry_index": 3457
+    },
+    {
+      "term": "省流",
+      "upstream_entry_index": 7860
+    },
+    {
+      "term": "催更",
+      "upstream_entry_index": 1927
+    },
+    {
+      "term": "断更",
+      "upstream_entry_index": 5865
+    },
+    {
+      "term": "电子包浆",
+      "upstream_entry_index": 7618
+    },
+    {
+      "term": "标题党",
+      "upstream_entry_index": 6399
+    },
+    {
+      "term": "对齐颗粒度",
+      "upstream_entry_index": 4099
+    },
+    {
+      "term": "摸鱼搭子",
+      "upstream_entry_index": 5674
+    },
+    {
+      "term": "无效加班",
+      "upstream_entry_index": 5918
+    },
+    {
+      "term": "闭环",
+      "upstream_entry_index": 10164
+    },
+    {
+      "term": "买家秀",
+      "upstream_entry_index": 1300
+    },
+    {
+      "term": "卖家秀",
+      "upstream_entry_index": 2596
+    },
+    {
+      "term": "吃灰",
+      "upstream_entry_index": 2893
+    },
+    {
+      "term": "课代表",
+      "upstream_entry_index": 9392
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'"><title>烂梗编辑室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4ed;color:#192e29;font:15px/1.75 "Microsoft YaHei",sans-serif}main{max-width:1180px;margin:auto;padding:30px 4%}header,nav,.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #cbd3c9;padding-bottom:14px}b{color:#176654}h1{font:700 32px Georgia,serif;margin:22px 0 5px}h3{margin:0 0 10px}small,summary{color:#5e716a}button,input,select,textarea{font:inherit;border:1px solid #d6dfd7;border-radius:9px;background:white;padding:6px 12px;color:inherit}button,summary{cursor:pointer}button:hover{border-color:#16715d}button.on,.solid{background:#145a4c;color:white}button:disabled{opacity:.5;cursor:default}.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;align-items:start;margin-top:18px}article,aside,details{border:1px solid #dfe3da;background:#fffefa;border-radius:16px;padding:18px;margin-bottom:12px}aside{position:sticky;top:10px}p{white-space:pre-wrap;margin:10px 0;font-size:16px}.orig{border-left:3px solid #cfb68b;padding-left:12px;color:#74644a;font-size:14px}textarea{width:100%;resize:vertical;min-height:88px}#result{height:44vh}nav{margin:18px 0}a{color:#146553}.num{font:bold 13px monospace;color:#a5542a}#msg{color:#a5542a}label{display:block;margin:8px 0} @media(max-width:790px){.grid{display:block}aside{position:static}main{padding:16px}}
+body{background:#f4f5f0;color:#19342d}main{max-width:1320px}header{font-size:15px;letter-spacing:.06em}h1{font:700 clamp(25px,3vw,38px)/1.3 "Microsoft YaHei",sans-serif;letter-spacing:-.03em}#modes .bar{margin-top:12px}#modes b{min-width:44px}#modes{margin:20px 0}button{min-height:36px;font-size:14px;transition:background .12s}button:hover:not(:disabled){box-shadow:0 2px 6px #102c2111}button.on{background:#155746}aside{background:#123e35;color:white}aside small,aside #stats{color:#d1e7dd}aside details,aside button{color:#15453a}aside button.on{background:#dbf28a;color:#18352c;border-color:#dbf28a}#result{color:#112d28;background:#fcfdf8;font-size:16px;padding:14px;line-height:1.85;height:39vh;margin:12px 0}#msg{color:#f9eca5}article{padding:22px;overflow-wrap:anywhere}article .bar:first-child b{margin-right:auto}article p{font-size:17px}.orig{font-size:14px}.num{color:#966644}.why,.meta,.warn{font-size:14px;line-height:1.6;margin:9px 0}.why{color:#206553}.warn{display:block;color:#9b4619}article details{background:#f4f6ef;margin:12px 0;padding:9px 13px;border-radius:9px}details p,summary{font-size:14px}article details .bar{margin-bottom:12px}.actions,.feedback{margin-top:12px}.actions button,.feedback button{font-size:13px;padding:4px 8px}.feedback{border-top:1px solid #e9eae2;padding-top:10px}.feedback button:not(.on){border-color:transparent;background:transparent;color:#527065}#out button{flex:1}.feedback button:hover{text-decoration:underline}#stats{font-size:14px}@media(max-width:790px){article{padding:15px}h1{font-size:26px}.bar{gap:6px}#modes b{width:100%}button{padding:5px 9px}}@media(min-width:791px){aside{max-height:96vh;overflow:auto}}
+</style><main><header><b>烂梗编辑室　/　3.0</b><small id="type"></small></header><h1 id="title"></h1><small id="tips"></small><section id="modes"></section><nav id="nav"></nav><div class="grid"><section id="cards"></section><aside><h3 id="head"></h3><div id="stats"></div><textarea id="result" aria-label="所选净稿或审核结果" readonly></textarea><div class="bar" id="out"></div><p id="msg"></p><details><summary>本机偏好 · 可选</summary><label>默认档位 <select id="level"><option value="">沿用原设置</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label><label>每分钟口播字数 <input type="number" id="speed" min="60" max="600" value="240" style="width:95px"></label><textarea id="note" placeholder="偏好与禁忌，如喜欢回扣，少用反问"></textarea><label><input type="checkbox" id="remember"> 确认后记住偏好与选择记录</label></details><small>导出选择后，在原对话发“已选好”，由 Codex 读取并处理。浏览器不会自动改写本地梗库。</small></aside></div></main>
+<script>
+const data=__DATA__, $=id=>document.getElementById(id),weekly=data.kind==='weekly',rows=data.rows;
+const modern=!weekly&&data.schema===3;
+let level=+data.level, style=data.style;
+const labels={A:'自然',B:'网感',C:'抽象',D:'融合'};
+function options(r){return Object.keys(r.variants||{})}
+function best(r,lv,st){
+  if(r.fixed)return '原稿';
+  let keys=options(r).filter(k=>r.variants[k].levels.includes(lv));
+  let fits=keys.filter(k=>r.neutral||r.variants[k].styles.includes(st));
+  if(!fits.length&&st!=='智能混合')return 'A';
+  if(r.routes?.[lv]?.[st]&&fits.includes(r.routes[lv][st]))return r.routes[lv][st];
+  let rank=lv===4?'DCBA':lv===3?'CDBA':lv===2?'BCA':'A';
+  if(st==='智能混合'&&r.default&&fits.includes(r.default))return r.default;
+  return [...rank].find(k=>fits.includes(k))||fits[0]||'A'
+}
+function variant(r,s){return r.variants?.[s.choice]}
+function changeMode(lv,st){if(lv===1)st='智能混合';
+  level=lv;style=st;active=-1;
+  state.forEach((s,i)=>{
+    if(s.lock)return;
+    let k=best(rows[i],lv,st);
+    if(k===null)k=best(rows[i],lv,'智能混合');
+    s.choice=k;s.feedback='';
+  });
+  draw()
+}
+function modes(){
+  let box=$('modes'); box.replaceChildren();
+  let l=el(box,'div','','bar');
+  el(l,'b','强度');
+  ['原味','轻度','中度','高度'].forEach((t,i)=>btn(l,(i+1)+' '+t,()=>changeMode(i+1,style),level===i+1));
+  let g=el(box,'div','','bar');el(g,'b','偏好');
+  data.styles.forEach(t=>btn(g,t,()=>changeMode(level,t),style===t,level===1&&t!=='智能混合'));
+  $('type').textContent=level+' 档 · '+(level===1?'原味':style)
+}
+function detail(a,r,s){
+  let v=variant(r,s);
+  if(!v)return;
+  let misses=style!=='智能混合'&&!v.styles.includes(style)&&level!==1;
+  if((!v.levels.includes(level)||misses)&&options(r).length>1&&!(r.neutral&&v.levels.includes(level)))el(a,'small',s.lock?'本段已锁定，保留所选版本。':s.choice==='A'?'本段沿用自然版，未加独立梗。':'局部选择 · '+v.levels.join('/')+' 档 · '+(v.label||labels[s.choice]||s.choice),'warn');
+  if(v.why)el(a,'div',v.why,'why');
+  if(!v.ids.length)return;
+  let d=el(a,'details',''),names=v.ids.map(id=>data.info[id].name);
+  el(d,'summary','看用法与来源　'+names.join(' ＋ '));
+  if(v.bridge&&v.bridge!==v.why)el(d,'p',v.bridge,'why');
+  for(let id of v.ids){
+    let x=data.info[id],j=x.joke;
+    el(d,'b',x.name+'  /  '+j.mechanism+' · '+j.kind);
+    el(d,'p',j.trigger+' '+j.move);
+    el(d,'p','避用　'+x.unsuitable_contexts,'orig');
+    el(d,'small',x.medium);
+    let e=x.douyin_evidence;
+    if(e){
+      el(d,'p',[e.field,e.posted,x.recent?'近三个月用例':'较早用例','作品赞 '+(x.work_likes||'未提供'),'评论赞 '+(x.comment_likes||'未记录'),'查阅 '+(x.like_observed_at||'未提供')].join(' · '),'meta');
+      el(d,'p',e.comment_hint||e.title_hint,'meta')
+    }
+    let links=el(d,'div','','bar');
+    for(let src of x.sources||[]){
+      if(!/^https?:\/\//i.test(src.url))continue;
+      let link=el(links,'a',src.type||'查看来源');link.href=src.url;link.target='_blank';link.rel='noopener noreferrer'
+    }
+    if(!links.childElementCount)el(links,'small','原记录没有可用的网页链接。')
+  }
+}
+function editor(a,r,s,i){
+  detail(a,r,s);
+  let c=el(a,'div','','bar');
+  for(let k of options(r)){
+    let v=r.variants[k];
+    btn(c,k+' '+(v.label||labels[k]||'备选'),()=>pick(i,k),s.choice===k,s.lock)
+  }
+  let actions=el(a,'div','','bar actions');
+  let ks=options(r);
+  function step(dir){
+    let choices=ks.filter(k=>k!==s.choice&&+kRank(k)*dir>+current*dir);
+    choices.sort((a,b)=>dir*(kRank(a)-kRank(b))||Math.max(...r.variants[b].levels)-Math.max(...r.variants[a].levels));
+    return choices[0]
+  }
+  const kRank=k=>k==='A'?1:Math.max(...r.variants[k].levels)+(k==='D'&&Math.max(...r.variants[k].levels)===3 ? 0.5 : 0);
+  let current=ks.includes(s.choice)?kRank(s.choice):1;
+  for(let [txt,dir] of [['降低强度',-1],['更抽象',1]]){
+    let k=step(dir);btn(actions,txt,()=>pick(i,k),false,s.lock||!k)
+  }
+  btn(actions,'换一个梗',()=>{
+    let pos=ks.indexOf(s.choice),v=variant(r,s);
+    let next=[...ks.slice(pos+1),...ks.slice(0,pos)].filter(k=>k!==s.choice&&r.variants[k].ids.length&&JSON.stringify(r.variants[k].ids)!==JSON.stringify(v?.ids));
+    if(next.length)pick(i,next.find(k=>r.variants[k].levels.includes(level))||next[0]);
+    else $('msg').textContent='没有其他已备选的梗。请在聊天中说“换第 '+(i+1)+' 段”。'
+  },false,s.lock);
+  for(let [t,k] of [['去梗','删除'],['恢复原句','原稿']])btn(actions,t,()=>pick(i,k),s.choice===k,s.lock);
+  btn(actions,'自改',()=>{active=active===i?-1:i;draw()},active===i||s.choice==='自改',s.lock);
+  if(active===i&&!s.lock){
+    let edit=el(a,'textarea','');edit.value=value(i);
+    btn(a,'采用自改',()=>{
+      if(!edit.value.trim()||(r.locks||[]).some(t=>!edit.value.includes(t))){$('msg').textContent='这段不能为空，需保留 '+(r.locks||[]).join('、');return}
+      s.custom=edit.value.trim();active=-1;pick(i,'自改')
+    })
+  }
+  let f=el(a,'div','','bar feedback');el(f,'small','可选反馈');
+  for(let t of ['自然好笑','太刻意','太淡','看不懂','太长'])btn(f,t,()=>{s.feedback=s.feedback===t?'':t;draw()},s.feedback===t)
+}
+
+let state=rows.map(r=>({choice:weekly?'跳过':r.fixed?'原稿':modern?(best(r,level,style)||best(r,level,'智能混合')):'A',lock:!!r.fixed})),diff=true,active=-1;
+function el(parent,tag,txt,cls){let n=document.createElement(tag);n.textContent=txt;n.className=cls||'';parent.append(n);return n}
+function btn(p,t,f,on=false,disabled=false){let b=el(p,'button',t,on?'on':'');b.disabled=disabled;b.onclick=f;return b}
+function value(i){let r=rows[i],s=state[i];return s.choice==='自改'?s.custom:s.choice==='原稿'?r.original:s.choice==='删除'?r.plain:modern?variant(r,s).text:r[s.choice]}
+function pick(i,c){active=-1;if(!state[i].lock){state[i].choice=c;state[i].feedback=''};draw()}
+function bulk(c){state.forEach((s,i)=>{if(!s.lock){s.choice=c;s.feedback=''}});active=-1;draw()}
+function prefs(){return {style,level:$('level').value,speed:Math.max(60,Math.min(600,+$('speed').value||240)),note:$('note').value}}
+function save(name,txt){let a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+function calc(){let body=rows.map((r,i)=>weekly?(i+1)+' '+r.name+' · '+state[i].choice:value(i)).join(weekly?'\n':'\n\n');$('result').value=body;
+let count=t=>t.replace(/\s/g,'').length, size=count(body),orig=count(rows.map(r=>r.original).join(''));
+let used=new Set(),fusion=0;rows.forEach((r,i)=>{let terms=modern?(variant(r,state[i])?.ids||[]).filter(id=>!['写法','网感','音画'].includes(data.info[id].joke.kind)):r.terms?.[state[i].choice]||[];terms.forEach(t=>used.add(t));if(terms.length>1)fusion++});
+$('stats').textContent=weekly?'收录 '+state.filter(s=>s.choice==='收录').length+' / '+rows.length:'原稿 '+orig+' 字 → '+size+' 字（'+((size/orig-1)*100).toFixed(1)+'%） · 约 '+Math.ceil(body.replace(/[\s\p{P}]/gu,'').length*60/prefs().speed)+' 秒 · 已标注梗 '+used.size+' 种 · 多梗段 '+fusion+' 处'+(state.some(s=>s.choice==='自改')?'（自改未计梗）':'');if(modern){
+let abstract=[...used].filter(k=>data.info[k].joke.kind==='抽象').length;
+let fresh=[...used].filter(k=>data.info[k].recent).length;
+$('stats').textContent+=' · 抽象 '+abstract+' 种 · 近期用例 '+fresh+' 种';
+if(style!=='智能混合'&&level!==1){
+ let missing=rows.filter((r,i)=>!r.fixed&&!r.neutral&&!state[i].lock&&!options(r).some(k=>r.variants[k].levels.includes(level)&&r.variants[k].styles.includes(style))).length;
+ if(missing)$('stats').textContent+=' · '+missing+' 段无对应风格';
+}
+if(level>=3&&!abstract)$('stats').textContent+=' · 当前未选库内抽象梗';
+}$('msg').textContent=''}
+function draw(){if(modern)modes();let root=$('cards');root.replaceChildren();rows.forEach((r,i)=>{let s=state[i],a=el(root,'article',''),bar=el(a,'div','','bar');el(bar,'span',String(i+1).padStart(2,'0'),'num');el(bar,'b',r.name);
+if(weekly){if(r.group)el(a,'small',r.group+'　');let l=el(bar,'a','查看原作');l.href=r.url;l.target='_blank';l.rel='noopener';el(a,'small',r.date+' · 作品赞 '+r.work+' · 评论赞 '+(r.comment||'未记录'));el(a,'p',r.logic);el(a,'p',r.example,'orig');if(r.fusion){let d=el(a,'details','');el(d,'summary','查看用法与来源');[r.title,r.quote,r.why,r.fusion,r.avoid,r.dedup,data.limits].filter(Boolean).forEach(t=>el(d,'p',t))}let c=el(a,'div','','bar');['收录','跳过','不再推荐'].forEach(k=>btn(c,k,()=>pick(i,k),s.choice===k));return}
+btn(bar,r.fixed?'已锁定原句':s.lock?'解锁':'锁定',()=>{s.lock=!s.lock;active=-1;draw()},s.lock,r.fixed);
+if(diff&&value(i)!==r.original)el(a,'p',r.original,'orig');el(a,'p',value(i));if(r.fixed)return;if(modern){editor(a,r,s,i);return}
+let c=el(a,'div','','bar');['A','B','删除','原稿'].forEach(k=>btn(c,({A:'A 自然',B:'B 抽象',删除:'去梗'})[k]||k,()=>pick(i,k),s.choice===k,s.lock));
+btn(c,'换梗 / 自改',()=>{active=active===i?-1:i;draw()},active===i||['轻','中','重','自改'].includes(s.choice),s.lock);
+if(active===i&&!s.lock){for(let k of ['轻','中','重']){let p=el(a,'p','');btn(p,k+' · '+r[k],()=>pick(i,k),s.choice===k)}
+let edit=el(a,'textarea','');edit.value=value(i);btn(a,'采用自改',()=>{if(edit.value.trim()){s.custom=edit.value.trim();pick(i,'自改')}})}
+});calc()}
+$('title').textContent=data.title;$('type').textContent=weekly?'每周梗库审核':'多版本试看　/　'+data.level+' 档';
+$('tips').textContent=weekly?'默认跳过。选择后导出，回到对话确认。':'浅棕色为原稿。锁定后不受批量操作影响。去梗会保留这一段的原意。';
+let n=$('nav'),o=$('out');if(weekly){btn(n,'全部收录',()=>bulk('收录'));btn(n,'全部跳过',()=>bulk('跳过'));btn(n,'换一批',()=>send(true))}
+else{if(modern){$('head').textContent='口播净稿';$('tips').textContent='切换档位或风格会重选未锁定段落。只切换稿内备选，无匹配会标明。近期按 '+data.as_of+' 往前推三个月，仅代表作品用例。';
+$('remember').parentNode.append('（含当前风格与反馈）')}
+for(let [t,k] of (modern?[['全部去梗','删除'],['恢复原稿','原稿']]:[['全选 A','A'],['全选 B','B'],['全部去梗','删除'],['恢复原稿','原稿']]))btn(n,t,()=>bulk(k));btn(n,'切换原稿对照',()=>{diff=!diff;draw()});btn(o,'下载净稿',()=>save(data.id+'.txt',$('result').value))}
+function send(refresh=false){let payload={id:data.id,state,refresh,preferences:$('remember').checked?prefs():null};save('meme-'+data.id+'.json',JSON.stringify(payload,null,2));$('msg').textContent='已请求导出，请回到原对话说“已选好”。'}
+btn(o,weekly?'导出审核决定':'确认并导出选择',()=>send(),true);$('speed').oninput=calc;draw()
+</script></html>
